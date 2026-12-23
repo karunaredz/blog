@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Karuna G. Reddy and M. G. M. Khan">
-<meta name="dcterms.date" content="2026-11-14">
-<meta name="description" content="52 distributions · MLE / MOM / L-moments · GoF tests · Bootstrap CI · Return levels · Grouped data · Shiny app · v1.0-3">
+<meta name="dcterms.date" content="2026-12-17">
+<meta name="description" content="52 distributions · MLE / MOM / L-moments · Cross-validated ranking · GoF diagnostics · Bootstrap CI · Return levels · Grouped data · Shiny app · v1.1-0">
 
-<title>FitVerse 1.0-3 – Karuna Reddy</title>
+<title>FitVerse 1.1-0 – Karuna Reddy</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#installation" id="toc-installation" class="nav-link active" data-scroll-target="#installation">Installation</a></li>
-  <li><a href="#what-is-new-in-version-1.0-3" id="toc-what-is-new-in-version-1.0-3" class="nav-link" data-scroll-target="#what-is-new-in-version-1.0-3">What Is New in Version 1.0-3</a></li>
+  <li><a href="#what-is-new-in-version-1.1-0" id="toc-what-is-new-in-version-1.1-0" class="nav-link" data-scroll-target="#what-is-new-in-version-1.1-0">What Is New in Version 1.1-0</a></li>
   <li><a href="#distributions" id="toc-distributions" class="nav-link" data-scroll-target="#distributions">Distributions</a></li>
   <li><a href="#estimation-methods" id="toc-estimation-methods" class="nav-link" data-scroll-target="#estimation-methods">Estimation Methods</a></li>
   <li><a href="#core-workflow" id="toc-core-workflow" class="nav-link" data-scroll-target="#core-workflow">Core Workflow</a>
@@ -168,7 +168,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#s3-methods" id="toc-s3-methods" class="nav-link" data-scroll-target="#s3-methods">S3 Methods</a></li>
   </ul></li>
   <li><a href="#diagnostic-plot" id="toc-diagnostic-plot" class="nav-link" data-scroll-target="#diagnostic-plot">Diagnostic Plot</a></li>
-  <li><a href="#goodness-of-fit-tests" id="toc-goodness-of-fit-tests" class="nav-link" data-scroll-target="#goodness-of-fit-tests">Goodness-of-Fit Tests</a></li>
+  <li><a href="#goodness-of-fit-diagnostics" id="toc-goodness-of-fit-diagnostics" class="nav-link" data-scroll-target="#goodness-of-fit-diagnostics">Goodness-of-Fit Diagnostics</a></li>
   <li><a href="#probability-tools" id="toc-probability-tools" class="nav-link" data-scroll-target="#probability-tools">Probability Tools</a></li>
   <li><a href="#bootstrap-cis-and-return-levels" id="toc-bootstrap-cis-and-return-levels" class="nav-link" data-scroll-target="#bootstrap-cis-and-return-levels">Bootstrap CIs and Return Levels</a></li>
   <li><a href="#grouped-data" id="toc-grouped-data" class="nav-link" data-scroll-target="#grouped-data">Grouped Data</a></li>
@@ -186,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">FitVerse 1.0-3</h1>
+<h1 class="title">FitVerse 1.1-0</h1>
 <p class="subtitle lead">Parametric Distribution Fitting in R</p>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
@@ -198,7 +198,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    52 distributions · MLE / MOM / L-moments · GoF tests · Bootstrap CI · Return levels · Grouped data · Shiny app · v1.0-3
+    52 distributions · MLE / MOM / L-moments · Cross-validated ranking · GoF diagnostics · Bootstrap CI · Return levels · Grouped data · Shiny app · v1.1-0
   </div>
 </div>
 
@@ -215,7 +215,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 14, 2026</p>
+      <p class="date">December 17, 2026</p>
     </div>
   </div>
   
@@ -287,8 +287,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </div>
 <p>Figuring out which distribution fits your data can take a while. Is it Gamma or Log-Normal? Maybe Weibull? Trying them one at a time is tedious, and eyeballing a histogram only gets you so far.</p>
-<p><strong>FitVerse</strong> does the searching for you. Give it your data and it fits every distribution family that suits the chosen method, estimates the parameters by MLE, MOM or L-moments, ranks the fits, runs four goodness-of-fit tests, and returns a clean summary with plots. One line of code.</p>
-<p>Version 1.0-3 is now on CRAN. The source code is on GitHub at <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a>.</p>
+<p><strong>FitVerse</strong> does the searching for you. Give it your data and it fits every distribution family that suits the chosen method, estimates the parameters by MLE, MOM or L-moments, ranks the fits, runs four goodness-of-fit diagnostics, and returns a clean summary with plots. One line of code.</p>
+<p>Version 1.1-0 is the latest release. The source code is on GitHub at <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a>.</p>
 <hr>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
@@ -300,21 +300,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"karunaredz/FitVerse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="what-is-new-in-version-1.0-3" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-new-in-version-1.0-3">What Is New in Version 1.0-3</h2>
+<section id="what-is-new-in-version-1.1-0" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-new-in-version-1.1-0">What Is New in Version 1.1-0</h2>
+<p>The main change is how the fits are ranked.</p>
 <ul>
-<li><code>summary()</code> now returns a <code>fitverse_summary</code> object with its own <code>print()</code> method. It shows the data summary, the best fit and the top ten models in the ranking.</li>
-<li>A new accessor, <code>ranking()</code>, returns the full ranking table, so you no longer need to reach into the fitted object.</li>
-<li>The internal helpers <code>get_dist_entry()</code> and <code>print_data_summary()</code> are no longer exported.</li>
-<li>Every function, including the internal helpers, now has its own help page.</li>
-<li>The NAMESPACE is now generated from the code documentation, so the exports and S3 methods stay in step with the code.</li>
-<li>A replication script that runs the main examples ships with the package. Find it with <code>system.file("replication.R", package = "FitVerse")</code>.</li>
+<li><strong>Ranking now matches the estimator.</strong> AIC and BIC are used only for MLE fits that converged, because they need a likelihood. When you fit by MOM or L-moments, or mix methods, the fits are compared by repeated K-fold cross-validation. The score is the held-out negative log score (lower is better). Set it with <code>criterion = "CV_LOG_SCORE"</code>, and control it with <code>cv_folds</code> (default 5), <code>cv_repeats</code> (default 2) and <code>cv_seed</code>.</li>
+<li><strong>Goodness-of-fit p-values are diagnostics only.</strong> KS, AD, CvM and chi-squared are still reported, but they no longer decide the ranking.</li>
+<li><strong>Ineligible fits are flagged.</strong> A candidate that fails to refit in any fold, or gives a non-finite held-out log density, is marked as not eligible. The ranking table has new columns: <code>Eligible</code>, <code>CV_LOG_SCORE</code>, <code>CV_SD</code>, <code>CV_Failures</code> and <code>FitKey</code>.</li>
+<li><strong>L-moment fits were corrected.</strong> The two-parameter Log-Normal, Exponential and Weibull now keep the location fixed at zero, and the Weibull shape comes from the L-skewness. A parameter-recovery test checks this.</li>
+<li><strong>Pareto names.</strong> <code>pareto</code> is an alias for the Lomax (Pareto Type II), <code>lomax</code> is available as well, and <code>pareto1</code> is the Pareto Type I with the endpoint estimated by the sample minimum.</li>
+<li><strong>Shiny app.</strong> The app now reports version 1.1-0, finds all the package helpers when installed, and falls back to a static image if an interactive plot cannot be built. The Application tabs in the vignette were rewritten to match the app.</li>
+<li><strong>Safer fitting.</strong> Each fit has a time limit (60 seconds by default). Change it with <code>options(FitVerse.fit_timeout = ...)</code>; <code>Inf</code> turns it off.</li>
+<li><strong>Earlier additions kept.</strong> <code>summary()</code> returns a <code>fitverse_summary</code> object and <code>ranking()</code> returns the full table.</li>
 </ul>
 <hr>
 </section>
 <section id="distributions" class="level2">
 <h2 class="anchored" data-anchor-id="distributions">Distributions</h2>
-<p>FitVerse covers <strong>52 distribution families</strong> in six groups. You can see the full list, and which methods each family supports, with <code>fitverse_distributions()</code>.</p>
+<p>FitVerse covers <strong>52 distribution families</strong> (53 function keys, including the <code>pareto</code> alias) in six groups. You can see the full list, and which methods each family supports, with <code>fitverse_distributions()</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Symmetric</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Asymmetric</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Right-Skewed</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Heavy-Tailed</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Extreme Value</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">Bounded</a></li></ul>
 <div class="tab-content">
@@ -433,7 +436,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Wakeby is fitted by L-moments only. To run all three methods at once, use <code>method = c("MLE", "MOM", "LMOM")</code>. FitVerse then ranks every distribution and method pair together and picks the overall best fit.</p>
+<p>Wakeby is fitted by L-moments only. To run all three methods at once, use <code>method = c("MLE", "MOM", "LMOM")</code>. FitVerse then compares every distribution and method pair on the same footing, using the cross-validated log score, and picks the overall best fit.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Which criterion is used?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>AIC and BIC need a likelihood, so they are used only for converged MLE fits. For MOM, L-moments or mixed methods, the ranking uses the held-out negative log score from repeated K-fold cross-validation. Differences of a few thousandths of a nat are not meaningful, and closely related families (for example GB2, Burr XII, Dagum and Lomax) can be almost indistinguishable. Treat the top few as a tied set.</p>
+</div>
+</div>
+<p>Families with a free location parameter (for example the Generalised Pareto, 3-parameter Weibull, 3-parameter Gamma and 3-parameter Log-Normal) can place the location at the data minimum, which inflates the likelihood. AIC can therefore favour them too often. Look at the diagnostic plots as well as the ranking.</p>
 <hr>
 </section>
 <section id="core-workflow" class="level2">
@@ -445,7 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Built-in precip data: average annual precipitation in 70 US cities</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(precip)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit every family by MLE and rank the fits by AIC</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit every family by MLE and rank the fits by AIC (rerun to see the current columns)</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">fitverse</span>(x, <span class="at">xlab =</span> <span class="st">"Annual precipitation (inches)"</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">ranking</span>(fit)[, <span class="fu">c</span>(<span class="st">"Rank"</span>, <span class="st">"Distribution"</span>, <span class="st">"Method"</span>, <span class="st">"AIC"</span>, <span class="st">"Delta_AIC"</span>, <span class="st">"KS_p"</span>, <span class="st">"AD_p"</span>)], <span class="dv">5</span>)</span>
@@ -465,7 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>fitverse()</code> fits every family that supports the chosen method, estimates the parameters, ranks the fits by AIC, runs four goodness-of-fit tests, and draws a two-panel diagnostic plot.</p>
+<p><code>fitverse()</code> fits every family that supports the chosen method, estimates the parameters, ranks the fits by AIC (for MLE), runs four goodness-of-fit diagnostics, and draws a two-panel diagnostic plot.</p>
 </div>
 </div>
 </section>
@@ -474,12 +491,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fitverse</span>(x,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dists       =</span> <span class="st">"all"</span>,    <span class="co"># a subset, e.g. c("gamma", "lognormal", "gev"), or "all"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">method      =</span> <span class="st">"MLE"</span>,    <span class="co"># "MLE", "MOM", "LMOM", or several, e.g. c("MLE", "LMOM")</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">criterion   =</span> <span class="st">"AIC"</span>,    <span class="co"># ranking criterion: "AIC" or "BIC"</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab        =</span> <span class="st">"x"</span>,      <span class="co"># axis label for plots and reports</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot        =</span> <span class="cn">TRUE</span>,     <span class="co"># draw the diagnostic plot?</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">interactive =</span> <span class="cn">FALSE</span>,    <span class="co"># interactive plotly version? (needs plotly)</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">top_n       =</span> <span class="dv">3</span>,        <span class="co"># number of density curves to overlay</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose     =</span> <span class="cn">TRUE</span>)     <span class="co"># print the results to the console?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">criterion   =</span> <span class="st">"AIC"</span>,    <span class="co"># "AIC" or "BIC" (MLE only), or "CV_LOG_SCORE"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cv_folds    =</span> <span class="dv">5</span>,        <span class="co"># folds for the cross-validated log score</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">cv_repeats  =</span> <span class="dv">2</span>,        <span class="co"># repeats of the K-fold partition</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cv_seed     =</span> <span class="dv">1</span>,        <span class="co"># seed for the partitions</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab        =</span> <span class="st">"x"</span>,      <span class="co"># axis label for plots and reports</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot        =</span> <span class="cn">TRUE</span>,     <span class="co"># draw the diagnostic plot?</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">interactive =</span> <span class="cn">FALSE</span>,    <span class="co"># interactive plotly version? (needs plotly)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">top_n       =</span> <span class="dv">3</span>,        <span class="co"># number of density curves to overlay</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose     =</span> <span class="cn">TRUE</span>)     <span class="co"># print the results to the console?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="working-with-the-result" class="level3">
 <h3 class="anchored" data-anchor-id="working-with-the-result">Working With the Result</h3>
@@ -531,9 +551,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <hr>
 </section>
-<section id="goodness-of-fit-tests" class="level2">
-<h2 class="anchored" data-anchor-id="goodness-of-fit-tests">Goodness-of-Fit Tests</h2>
-<p>FitVerse runs <strong>four goodness-of-fit tests</strong> on every fitted distribution:</p>
+<section id="goodness-of-fit-diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="goodness-of-fit-diagnostics">Goodness-of-Fit Diagnostics</h2>
+<p>FitVerse runs <strong>four goodness-of-fit tests</strong> on every fitted distribution. Their p-values are diagnostics. They do not decide the ranking.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -581,40 +601,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="bootstrap-cis-and-return-levels" class="level2">
 <h2 class="anchored" data-anchor-id="bootstrap-cis-and-return-levels">Bootstrap CIs and Return Levels</h2>
-<p>Here we use the annual maximum flows of the Rewa River at Navolau, Fiji (75 years), which ship with the package.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"annual_max_flows.csv"</span>, <span class="at">package =</span> <span class="st">"FitVerse"</span>),</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">comment.char =</span> <span class="st">"#"</span>)<span class="sc">$</span>peak_flow_m3s</span>
+<p>Here we simulate 75 annual maximum flows from a GEV distribution, so the example runs anywhere. With real data, replace <code>q</code> with your own vector of annual maxima.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> evd<span class="sc">::</span><span class="fu">rgev</span>(<span class="dv">75</span>, <span class="at">loc =</span> <span class="dv">400</span>, <span class="at">scale =</span> <span class="dv">100</span>, <span class="at">shape =</span> <span class="fl">0.1</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ff <span class="ot">&lt;-</span> <span class="fu">fitverse</span>(q, <span class="at">dists =</span> <span class="fu">c</span>(<span class="st">"gev"</span>, <span class="st">"gumbel"</span>, <span class="st">"pearson3"</span>, <span class="st">"glo"</span>),</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">method =</span> <span class="st">"LMOM"</span>, <span class="at">xlab =</span> <span class="st">"Annual maximum flow (m3/s)"</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(ff)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#      loc    scale</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 432.0250 104.7218</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The Gumbel distribution fits best here.</p>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(ff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Return Levels</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Bootstrap CIs</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <p>A <em>T</em>-year return level is the value exceeded once every <em>T</em> years on average.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">return_level</span>(ff, <span class="at">return_periods =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   return_period exceedance_prob return_level</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1            10            0.10     667.6874</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2            50            0.02     840.6429</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 3           100            0.01     913.7607</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">return_level</span>(ff, <span class="at">return_periods =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> <span class="fu">bootstrap_ci</span>(ff, <span class="at">B =</span> <span class="dv">500</span>, <span class="at">return_periods =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>), <span class="at">seed =</span> <span class="dv">2026</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>boot</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#  param estimate   lower  upper</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#    loc   432.02 406.934 461.64</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#  scale   104.72  84.378 123.48</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Return levels:</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#    T return_level  lower   upper</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   10       667.69 614.20  723.68</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#   50       840.64 754.72  927.34</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#  100       913.76 814.35 1013.84</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>boot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -624,12 +627,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="grouped-data" class="level2">
 <h2 class="anchored" data-anchor-id="grouped-data">Grouped Data</h2>
 <p>When you only have a frequency table, use <code>fitverse_grouped()</code> with the class midpoints and counts, or with the class limits.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"rainfall_grouped.csv"</span>, <span class="at">package =</span> <span class="st">"FitVerse"</span>),</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">comment.char =</span> <span class="st">"#"</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">fitverse_grouped</span>(<span class="at">midpoints =</span> g<span class="sc">$</span>midpoint, <span class="at">counts =</span> g<span class="sc">$</span>count,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">dists =</span> <span class="fu">c</span>(<span class="st">"gev"</span>, <span class="st">"gumbel"</span>, <span class="st">"gamma"</span>, <span class="st">"lognormal"</span>, <span class="st">"weibull"</span>),</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">xlab =</span> <span class="st">"Annual maximum rainfall (mm)"</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>gf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Danish fire losses as a grouped frequency table, shipped with the package</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"danish_fire_grouped.csv"</span>, <span class="at">package =</span> <span class="st">"FitVerse"</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">comment.char =</span> <span class="st">"#"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">fitverse_grouped</span>(<span class="at">lower =</span> g<span class="sc">$</span>lower, <span class="at">upper =</span> g<span class="sc">$</span>upper, <span class="at">counts =</span> g<span class="sc">$</span>count,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">dists =</span> <span class="fu">c</span>(<span class="st">"lognormal"</span>, <span class="st">"gamma"</span>, <span class="st">"weibull"</span>, <span class="st">"pareto"</span>),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                       <span class="at">xlab =</span> <span class="st">"Fire loss (million DKK)"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>gf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 <section id="batch-fitting" class="level2">
@@ -664,7 +668,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="use-card"><h4 class="anchored">📋 Actuarial Science</h4><p>Fit Pareto, Burr, GB2 and Log-Normal to insurance claims, with full heavy-tail coverage.</p></div>
   <div class="use-card"><h4 class="anchored">📊 Survey Sampling</h4><p>Identify the distribution of a continuous survey variable before model-based estimation or simulation.</p></div>
   <div class="use-card"><h4 class="anchored">🎓 Teaching</h4><p>The Shiny app and clean output let students explore distribution fitting visually without writing code.</p></div>
-  <div class="use-card"><h4 class="anchored">🔬 Research</h4><p>52 distributions, 3 methods, 4 GoF tests, bootstrap CIs and reports, all in one package.</p></div>
+  <div class="use-card"><h4 class="anchored">🔬 Research</h4><p>52 distributions, 3 methods, cross-validated ranking, 4 GoF diagnostics, bootstrap CIs and reports, all in one package.</p></div>
 </div>
 <hr>
 </section>
@@ -758,7 +762,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="citation">Citation</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">"FitVerse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <blockquote class="blockquote">
-<p>Reddy, K. G., &amp; Khan, M. G. M. (2026). <em>FitVerse: Parametric Distribution Fitting and Analysis</em>. R package version 1.0-3. <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a></p>
+<p>Reddy, K. G., &amp; Khan, M. G. M. (2026). <em>FitVerse: Parametric Distribution Fitting and Analysis</em>. R package version 1.1-0. <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a></p>
 </blockquote>
 <hr>
 <div class="callout callout-style-simple callout-note">
@@ -767,7 +771,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>FitVerse is on CRAN: <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a> Source code and issues: <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a> We would love to hear how you are using it. Leave a comment or get in touch directly.</p>
+<p>CRAN: <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a> Source code and issues: <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a> We would love to hear how you are using it. Leave a comment or get in touch directly.</p>
 </div>
 </div>
 </div>
