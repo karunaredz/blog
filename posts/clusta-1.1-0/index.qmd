@@ -1,0 +1,186 @@
+---
+title: "clusta 1.1-0"
+subtitle: "Faster, larger and weighted clustering"
+description: "Compiled dynamic programming · Sparse S-MPDP engine for large data · Observation weights · FitVerse by default · v1.1-0 on CRAN"
+author: "Karuna G. Reddy, Gabiriele Bulivou and M. G. M. Khan"
+date: "2026-12-23"
+categories: [R, clusta, clustering, dynamic programming, CRAN]
+image: clusta-logo.png
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    highlight-style: github
+execute:
+  eval: false
+  echo: true
+---
+
+```{=html}
+<style>
+.pkg-hero { display:flex; align-items:center; gap:28px; padding:24px 28px; background:linear-gradient(135deg,#0A1628 0%,#0D2B6B 60%,#1a4a9e 100%); border-radius:10px; margin-bottom:28px; color:white; }
+.pkg-hero img { width:110px; height:auto; flex-shrink:0; border-radius:6px; }
+.pkg-hero h1 { margin:0 0 4px 0; font-size:2.4rem; font-weight:800; color:white; letter-spacing:-0.5px; }
+.pkg-hero .subtitle { font-size:1.05rem; color:#90CAF9; margin:0 0 10px 0; }
+.pkg-hero .badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.pkg-hero .badges a img, .pkg-hero .badges img { height:22px; vertical-align:middle; border-radius:0; width:auto; }
+.pkg-hero .install-box { background:rgba(0,0,0,0.4); border-radius:6px; padding:10px 14px; font-family:monospace; font-size:0.9rem; color:#80DEEA; margin-top:10px; border-left:3px solid #E69F00; }
+.new-item { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+.new-item .tag { background:#0D2B6B; color:white; border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:700; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+</style>
+
+<div class="pkg-hero">
+  <img src="clusta-logo.png" alt="clusta logo"/>
+  <div>
+    <h1>clusta 1.1-0</h1>
+    <div class="subtitle">Spectral, Distribution-Aware and Dynamic-Programming Clustering</div>
+    <div class="badges">
+      <a href="https://CRAN.R-project.org/package=clusta"><img src="https://www.r-pkg.org/badges/version/clusta" alt="CRAN"/></a>
+      <a href="https://CRAN.R-project.org/package=clusta"><img src="https://cranlogs.r-pkg.org/badges/grand-total/clusta" alt="Downloads"/></a>
+      <img src="https://img.shields.io/badge/license-GPL%20%28%3E%3D%203%29-blue.svg" alt="GPL version 3 or later"/>
+    </div>
+    <div class="install-box">install.packages("clusta")</div>
+  </div>
+</div>
+```
+
+clusta is now on CRAN, and version 1.1-0 is out. This release keeps every result of
+1.0-1 the same and makes the package faster, able to handle much larger data, and able to
+use observation weights. If you are new to clusta, the
+[guide to version 1.0-1](../clusta-1.0-1/) walks through the methods from the start.
+
+```r
+install.packages("clusta")
+library(clusta)
+```
+
+## Why S-MPDP
+
+Most clustering methods look for groups around centres. That works for round clouds of
+points and fails for rings, crescents and spirals. S-MPDP first unfolds the data into one
+ordered signal using a neighbourhood graph, then places the cluster boundaries on that
+signal by dynamic programming.
+
+```r
+set.seed(7)
+sp <- gen_three_spirals()
+Y  <- sp[, c("x", "y")]
+
+s3 <- spectral_mpdp(Y, h = 3)
+km <- kmeans(Y, centers = 3, nstart = 25)
+
+cluster_metrics(Y, sp$class, km$cluster)["ARI"]
+#>   ARI
+#> 0.034
+cluster_metrics(Y, sp$class, s3$cluster_results$cluster)["ARI"]
+#> ARI
+#>   1
+```
+
+![k-means cuts across the arms of the spirals; S-MPDP recovers each one.](spirals.png){fig-alt="Three interleaved spirals coloured by k-means and by S-MPDP"}
+
+## What is new
+
+```{=html}
+<div class="new-item"><span class="tag">FASTER</span><div>The exact dynamic programs run in compiled C++. Exact WCSS clustering of one variable now takes O(k n log n) time.</div></div>
+<div class="new-item"><span class="tag">FASTER</span><div>The distribution-aware boundary search in <code>mpdp()</code>, which is Stage 2 of S-MPDP, is 25 to 75 times faster in our tests, with the same boundaries.</div></div>
+<div class="new-item"><span class="tag">LARGER</span><div>A sparse engine for S-MPDP and <code>suggest_k()</code>, chosen automatically above 3,000 rows.</div></div>
+<div class="new-item"><span class="tag">NEW</span><div>Observation weights for the <code>"wcss"</code>, <code>"projection"</code>, <code>"estvar"</code> and <code>"sequence"</code> methods.</div></div>
+<div class="new-item"><span class="tag">NEW</span><div>FitVerse is the default distribution engine for <code>method = "parametric"</code> when it is installed.</div></div>
+<div class="new-item"><span class="tag">COMPAT</span><div>Results are identical to version 1.0-1, and the earlier fitting engine is still available.</div></div>
+```
+
+### One million values in about a second
+
+The exact one-variable dynamic program is now quick enough for very large vectors. On a
+modest two-core Linux machine, this took between 0.8 and 1 second:
+
+```r
+set.seed(1)
+x <- c(rnorm(4e5, 0), rnorm(3e5, 5), rnorm(3e5, 10))
+
+system.time(fit <- clusta(x, k = 3, method = "wcss"))
+fit$size
+#> [1] 399212 300816 299972
+```
+
+The answer is still the exact optimum, not an approximation. For one variable, the lower
+bound equals the optimum, so the reported optimality gap is zero.
+
+### S-MPDP on large data
+
+Version 1.0-1 built a dense n x n similarity matrix, which limits S-MPDP to a few thousand
+rows. The new sparse engine uses a k-d tree to find neighbours, a sparse affinity matrix
+and only the leading eigenvectors. It switches on by itself above 3,000 rows; you can also
+choose it with `engine = "sparse"`.
+
+```r
+set.seed(2)
+big <- gen_two_moons(n = 20000)
+
+system.time(s <- spectral_mpdp(big[, c("x", "y")], h = 2))   # about 4 seconds here
+cluster_metrics(big[, c("x", "y")], big$class, s$cluster_results$cluster)["ARI"]
+#> ARI
+#>   1
+```
+
+Below 3,000 rows the dense engine is kept, so earlier results do not change.
+
+### Observation weights
+
+Survey data often come with design weights, and a unit with a large weight stands for many
+in the population. `clusta()` now takes a `weights` argument. Here US states are clustered
+by income, with each state weighted by its population:
+
+```r
+income <- state.x77[, "Income"]
+pop    <- state.x77[, "Population"]
+
+fit <- clusta(income, k = 3, method = "wcss", weights = pop)
+fit$boundaries
+#> [1] 3098.0 4056.5 4726.0 6315.0
+```
+
+The dynamic program minimises the weighted cost, and the centres, sums of squares and
+lower bound are all weighted.
+
+### FitVerse for distribution fitting
+
+The fitted-distribution method now searches the 52 families of
+[FitVerse](https://github.com/karunaredz/FitVerse) when it is installed, and falls back
+quietly to the five fitdistrplus families otherwise. The result records which engine was
+used:
+
+```r
+set.seed(3)
+y <- c(rgamma(300, shape = 2, rate = 1), rgamma(300, shape = 9, rate = 1))
+
+fit <- clusta(y, k = 2, method = "parametric")
+fit$fit_engine
+#> [1] "fitverse"
+```
+
+Use `fit_engine = "fitdistrplus"` to keep the earlier behaviour. S-MPDP keeps
+fitdistrplus as its default, so its results are unchanged, and can use FitVerse with
+`fit_engine = "fitverse"`.
+
+## Fixes
+
+* The Cauchy segment cost in `mpdp()` now uses the interval probability times the
+  conditional standard deviation.
+* Results and the Shiny app report both the requested and the occupied number of groups.
+* Cluster summaries handle empty groups, and a zero lower bound is no longer taken as
+  proof of optimality.
+
+The full list is in the package's
+[NEWS file](https://github.com/karunaredz/clusta/blob/main/NEWS.md).
+
+---
+
+::: {.callout-note appearance="simple"}
+CRAN: <https://CRAN.R-project.org/package=clusta>
+Source code and issues: <https://github.com/karunaredz/clusta>
+We would love to hear how you use clusta. Leave a comment or get in touch.
+:::
