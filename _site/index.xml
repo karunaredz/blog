@@ -10,9 +10,392 @@
 <atom:link href="https://karunaredz.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>R packages and notes on survey sampling, stratification, optimisation and data science.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 13 Nov 2026 11:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 11:00:00 GMT</lastBuildDate>
 <item>
-  <title>FitVerse 1.0-3</title>
+  <title>clusta 1.1-0</title>
+  <dc:creator>Karuna G. Reddy, Gabiriele Bulivou and M. G. M. Khan</dc:creator>
+  <link>https://karunaredz.github.io/blog/posts/clusta-1.1-0/</link>
+  <description><![CDATA[ 
+
+
+
+
+<style>
+.pkg-hero { display:flex; align-items:center; gap:28px; padding:24px 28px; background:linear-gradient(135deg,#0A1628 0%,#0D2B6B 60%,#1a4a9e 100%); border-radius:10px; margin-bottom:28px; color:white; }
+.pkg-hero img { width:110px; height:auto; flex-shrink:0; border-radius:6px; }
+.pkg-hero h1 { margin:0 0 4px 0; font-size:2.4rem; font-weight:800; color:white; letter-spacing:-0.5px; }
+.pkg-hero .subtitle { font-size:1.05rem; color:#90CAF9; margin:0 0 10px 0; }
+.pkg-hero .badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.pkg-hero .badges a img, .pkg-hero .badges img { height:22px; vertical-align:middle; border-radius:0; width:auto; }
+.pkg-hero .install-box { background:rgba(0,0,0,0.4); border-radius:6px; padding:10px 14px; font-family:monospace; font-size:0.9rem; color:#80DEEA; margin-top:10px; border-left:3px solid #E69F00; }
+.new-item { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+.new-item .tag { background:#0D2B6B; color:white; border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:700; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+</style>
+
+<div class="pkg-hero">
+  <img src="https://karunaredz.github.io/blog/posts/clusta-1.1-0/clusta-logo.png" alt="clusta logo">
+  <div>
+    <h1>clusta 1.1-0</h1>
+    <div class="subtitle">Spectral, Distribution-Aware and Dynamic-Programming Clustering</div>
+    <div class="badges">
+      <a href="https://CRAN.R-project.org/package=clusta"><img src="https://www.r-pkg.org/badges/version/clusta" alt="CRAN"></a>
+      <a href="https://CRAN.R-project.org/package=clusta"><img src="https://cranlogs.r-pkg.org/badges/grand-total/clusta" alt="Downloads"></a>
+      <img src="https://img.shields.io/badge/license-GPL%20%28%3E%3D%203%29-blue.svg" alt="GPL version 3 or later">
+    </div>
+    <div class="install-box">install.packages("clusta")</div>
+  </div>
+</div>
+<p>clusta is now on CRAN, and version 1.1-0 is out. This release keeps every result of 1.0-1 the same and makes the package faster, able to handle much larger data, and able to use observation weights. If you are new to clusta, the <a href="../clusta-1.0-1/">guide to version 1.0-1</a> walks through the methods from the start.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"clusta"</span>)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(clusta)</span></code></pre></div></div>
+<section id="why-s-mpdp" class="level2">
+<h2 class="anchored" data-anchor-id="why-s-mpdp">Why S-MPDP</h2>
+<p>Most clustering methods look for groups around centres. That works for round clouds of points and fails for rings, crescents and spirals. S-MPDP first unfolds the data into one ordered signal using a neighbourhood graph, then places the cluster boundaries on that signal by dynamic programming.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>)</span>
+<span id="cb2-2">sp <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gen_three_spirals</span>()</span>
+<span id="cb2-3">Y  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> sp[, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"y"</span>)]</span>
+<span id="cb2-4"></span>
+<span id="cb2-5">s3 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">spectral_mpdp</span>(Y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">h =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb2-6">km <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kmeans</span>(Y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">centers =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nstart =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">25</span>)</span>
+<span id="cb2-7"></span>
+<span id="cb2-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cluster_metrics</span>(Y, sp<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>class, km<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cluster)[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ARI"</span>]</span>
+<span id="cb2-9"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   ARI</span></span>
+<span id="cb2-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; 0.034</span></span>
+<span id="cb2-11"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cluster_metrics</span>(Y, sp<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>class, s3<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cluster_results<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cluster)[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ARI"</span>]</span>
+<span id="cb2-12"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; ARI</span></span>
+<span id="cb2-13"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   1</span></span></code></pre></div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://karunaredz.github.io/blog/posts/clusta-1.1-0/spirals.png" class="img-fluid figure-img" alt="Three interleaved spirals coloured by k-means and by S-MPDP"></p>
+<figcaption>k-means cuts across the arms of the spirals; S-MPDP recovers each one.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-is-new" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-new">What is new</h2>
+<div class="new-item"><span class="tag">FASTER</span><div>The exact dynamic programs run in compiled C++. Exact WCSS clustering of one variable now takes O(k n log n) time.</div></div>
+<div class="new-item"><span class="tag">FASTER</span><div>The distribution-aware boundary search in <code>mpdp()</code>, which is Stage 2 of S-MPDP, is 25 to 75 times faster in our tests, with the same boundaries.</div></div>
+<div class="new-item"><span class="tag">LARGER</span><div>A sparse engine for S-MPDP and <code>suggest_k()</code>, chosen automatically above 3,000 rows.</div></div>
+<div class="new-item"><span class="tag">NEW</span><div>Observation weights for the <code>"wcss"</code>, <code>"projection"</code>, <code>"estvar"</code> and <code>"sequence"</code> methods.</div></div>
+<div class="new-item"><span class="tag">NEW</span><div>FitVerse is the default distribution engine for <code>method = "parametric"</code> when it is installed.</div></div>
+<div class="new-item"><span class="tag">COMPAT</span><div>Results are identical to version 1.0-1, and the earlier fitting engine is still available.</div></div>
+<section id="one-million-values-in-about-a-second" class="level3">
+<h3 class="anchored" data-anchor-id="one-million-values-in-about-a-second">One million values in about a second</h3>
+<p>The exact one-variable dynamic program is now quick enough for very large vectors. On a modest two-core Linux machine, this took between 0.8 and 1 second:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb3-2">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4e5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3e5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3e5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>))</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">system.time</span>(fit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clusta</span>(x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">k =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"wcss"</span>))</span>
+<span id="cb3-5">fit<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>size</span>
+<span id="cb3-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] 399212 300816 299972</span></span></code></pre></div></div>
+<p>The answer is still the exact optimum, not an approximation. For one variable, the lower bound equals the optimum, so the reported optimality gap is zero.</p>
+</section>
+<section id="s-mpdp-on-large-data" class="level3">
+<h3 class="anchored" data-anchor-id="s-mpdp-on-large-data">S-MPDP on large data</h3>
+<p>Version 1.0-1 built a dense n x n similarity matrix, which limits S-MPDP to a few thousand rows. The new sparse engine uses a k-d tree to find neighbours, a sparse affinity matrix and only the leading eigenvectors. It switches on by itself above 3,000 rows; you can also choose it with <code>engine = "sparse"</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb4-2">big <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gen_two_moons</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20000</span>)</span>
+<span id="cb4-3"></span>
+<span id="cb4-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">system.time</span>(s <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">spectral_mpdp</span>(big[, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"y"</span>)], <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">h =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># about 4 seconds here</span></span>
+<span id="cb4-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cluster_metrics</span>(big[, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"x"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"y"</span>)], big<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>class, s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cluster_results<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cluster)[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ARI"</span>]</span>
+<span id="cb4-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; ARI</span></span>
+<span id="cb4-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;   1</span></span></code></pre></div></div>
+<p>Below 3,000 rows the dense engine is kept, so earlier results do not change.</p>
+</section>
+<section id="observation-weights" class="level3">
+<h3 class="anchored" data-anchor-id="observation-weights">Observation weights</h3>
+<p>Survey data often come with design weights, and a unit with a large weight stands for many in the population. <code>clusta()</code> now takes a <code>weights</code> argument. Here US states are clustered by income, with each state weighted by its population:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">income <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> state.x77[, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Income"</span>]</span>
+<span id="cb5-2">pop    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> state.x77[, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Population"</span>]</span>
+<span id="cb5-3"></span>
+<span id="cb5-4">fit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clusta</span>(income, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">k =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"wcss"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">weights =</span> pop)</span>
+<span id="cb5-5">fit<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>boundaries</span>
+<span id="cb5-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] 3098.0 4056.5 4726.0 6315.0</span></span></code></pre></div></div>
+<p>The dynamic program minimises the weighted cost, and the centres, sums of squares and lower bound are all weighted.</p>
+</section>
+<section id="fitverse-for-distribution-fitting" class="level3">
+<h3 class="anchored" data-anchor-id="fitverse-for-distribution-fitting">FitVerse for distribution fitting</h3>
+<p>The fitted-distribution method now searches the 52 families of <a href="https://github.com/karunaredz/FitVerse">FitVerse</a> when it is installed, and falls back quietly to the five fitdistrplus families otherwise. The result records which engine was used:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb6-2">y <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rgamma</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">300</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shape =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">rate =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rgamma</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">300</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shape =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">rate =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb6-3"></span>
+<span id="cb6-4">fit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">clusta</span>(y, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">k =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"parametric"</span>)</span>
+<span id="cb6-5">fit<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>fit_engine</span>
+<span id="cb6-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "fitverse"</span></span></code></pre></div></div>
+<p>Use <code>fit_engine = "fitdistrplus"</code> to keep the earlier behaviour. S-MPDP keeps fitdistrplus as its default, so its results are unchanged, and can use FitVerse with <code>fit_engine = "fitverse"</code>.</p>
+</section>
+</section>
+<section id="fixes" class="level2">
+<h2 class="anchored" data-anchor-id="fixes">Fixes</h2>
+<ul>
+<li>The Cauchy segment cost in <code>mpdp()</code> now uses the interval probability times the conditional standard deviation.</li>
+<li>Results and the Shiny app report both the requested and the occupied number of groups.</li>
+<li>Cluster summaries handle empty groups, and a zero lower bound is no longer taken as proof of optimality.</li>
+</ul>
+<p>The full list is in the package’s <a href="https://github.com/karunaredz/clusta/blob/main/NEWS.md">NEWS file</a>.</p>
+<hr>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>CRAN: <a href="https://CRAN.R-project.org/package=clusta" class="uri">https://CRAN.R-project.org/package=clusta</a> Source code and issues: <a href="https://github.com/karunaredz/clusta" class="uri">https://github.com/karunaredz/clusta</a> We would love to hear how you use clusta. Leave a comment or get in touch.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>clusta</category>
+  <category>clustering</category>
+  <category>dynamic programming</category>
+  <category>CRAN</category>
+  <guid>https://karunaredz.github.io/blog/posts/clusta-1.1-0/</guid>
+  <pubDate>Tue, 22 Dec 2026 11:00:00 GMT</pubDate>
+  <media:content url="https://karunaredz.github.io/blog/posts/clusta-1.1-0/clusta-logo.png" medium="image" type="image/png" height="166" width="144"/>
+</item>
+<item>
+  <title>FitVerse 1.1-0</title>
   <dc:creator>Karuna G. Reddy and M. G. M. Khan</dc:creator>
   <link>https://karunaredz.github.io/blog/posts/fitverse-1.0-3/</link>
   <description><![CDATA[ 
@@ -80,8 +463,8 @@
   </div>
 </div>
 <p>Figuring out which distribution fits your data can take a while. Is it Gamma or Log-Normal? Maybe Weibull? Trying them one at a time is tedious, and eyeballing a histogram only gets you so far.</p>
-<p><strong>FitVerse</strong> does the searching for you. Give it your data and it fits every distribution family that suits the chosen method, estimates the parameters by MLE, MOM or L-moments, ranks the fits, runs four goodness-of-fit tests, and returns a clean summary with plots. One line of code.</p>
-<p>Version 1.0-3 is now on CRAN. The source code is on GitHub at <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a>.</p>
+<p><strong>FitVerse</strong> does the searching for you. Give it your data and it fits every distribution family that suits the chosen method, estimates the parameters by MLE, MOM or L-moments, ranks the fits, runs four goodness-of-fit diagnostics, and returns a clean summary with plots. One line of code.</p>
+<p>Version 1.1-0 is the latest release. The source code is on GitHub at <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a>.</p>
 <hr>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
@@ -109,21 +492,24 @@ background-color: null;
 font-style: inherit;">"karunaredz/FitVerse"</span>)</span></code></pre></div></div>
 <hr>
 </section>
-<section id="what-is-new-in-version-1.0-3" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-new-in-version-1.0-3">What Is New in Version 1.0-3</h2>
+<section id="what-is-new-in-version-1.1-0" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-new-in-version-1.1-0">What Is New in Version 1.1-0</h2>
+<p>The main change is how the fits are ranked.</p>
 <ul>
-<li><code>summary()</code> now returns a <code>fitverse_summary</code> object with its own <code>print()</code> method. It shows the data summary, the best fit and the top ten models in the ranking.</li>
-<li>A new accessor, <code>ranking()</code>, returns the full ranking table, so you no longer need to reach into the fitted object.</li>
-<li>The internal helpers <code>get_dist_entry()</code> and <code>print_data_summary()</code> are no longer exported.</li>
-<li>Every function, including the internal helpers, now has its own help page.</li>
-<li>The NAMESPACE is now generated from the code documentation, so the exports and S3 methods stay in step with the code.</li>
-<li>A replication script that runs the main examples ships with the package. Find it with <code>system.file("replication.R", package = "FitVerse")</code>.</li>
+<li><strong>Ranking now matches the estimator.</strong> AIC and BIC are used only for MLE fits that converged, because they need a likelihood. When you fit by MOM or L-moments, or mix methods, the fits are compared by repeated K-fold cross-validation. The score is the held-out negative log score (lower is better). Set it with <code>criterion = "CV_LOG_SCORE"</code>, and control it with <code>cv_folds</code> (default 5), <code>cv_repeats</code> (default 2) and <code>cv_seed</code>.</li>
+<li><strong>Goodness-of-fit p-values are diagnostics only.</strong> KS, AD, CvM and chi-squared are still reported, but they no longer decide the ranking.</li>
+<li><strong>Ineligible fits are flagged.</strong> A candidate that fails to refit in any fold, or gives a non-finite held-out log density, is marked as not eligible. The ranking table has new columns: <code>Eligible</code>, <code>CV_LOG_SCORE</code>, <code>CV_SD</code>, <code>CV_Failures</code> and <code>FitKey</code>.</li>
+<li><strong>L-moment fits were corrected.</strong> The two-parameter Log-Normal, Exponential and Weibull now keep the location fixed at zero, and the Weibull shape comes from the L-skewness. A parameter-recovery test checks this.</li>
+<li><strong>Pareto names.</strong> <code>pareto</code> is an alias for the Lomax (Pareto Type II), <code>lomax</code> is available as well, and <code>pareto1</code> is the Pareto Type I with the endpoint estimated by the sample minimum.</li>
+<li><strong>Shiny app.</strong> The app now reports version 1.1-0, finds all the package helpers when installed, and falls back to a static image if an interactive plot cannot be built. The Application tabs in the vignette were rewritten to match the app.</li>
+<li><strong>Safer fitting.</strong> Each fit has a time limit (60 seconds by default). Change it with <code>options(FitVerse.fit_timeout = ...)</code>; <code>Inf</code> turns it off.</li>
+<li><strong>Earlier additions kept.</strong> <code>summary()</code> returns a <code>fitverse_summary</code> object and <code>ranking()</code> returns the full table.</li>
 </ul>
 <hr>
 </section>
 <section id="distributions" class="level2">
 <h2 class="anchored" data-anchor-id="distributions">Distributions</h2>
-<p>FitVerse covers <strong>52 distribution families</strong> in six groups. You can see the full list, and which methods each family supports, with <code>fitverse_distributions()</code>.</p>
+<p>FitVerse covers <strong>52 distribution families</strong> (53 function keys, including the <code>pareto</code> alias) in six groups. You can see the full list, and which methods each family supports, with <code>fitverse_distributions()</code>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">Symmetric</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Asymmetric</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" aria-controls="tabset-1-3" aria-selected="false" href="">Right-Skewed</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" aria-controls="tabset-1-4" aria-selected="false" href="">Heavy-Tailed</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" aria-controls="tabset-1-5" aria-selected="false" href="">Extreme Value</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" aria-controls="tabset-1-6" aria-selected="false" href="">Bounded</a></li></ul>
 <div class="tab-content">
@@ -256,7 +642,21 @@ font-style: inherit;"># 3 skewnormal Skew-Normal Asymmetric      sn Yes   -    -
 </tr>
 </tbody>
 </table>
-<p>Wakeby is fitted by L-moments only. To run all three methods at once, use <code>method = c("MLE", "MOM", "LMOM")</code>. FitVerse then ranks every distribution and method pair together and picks the overall best fit.</p>
+<p>Wakeby is fitted by L-moments only. To run all three methods at once, use <code>method = c("MLE", "MOM", "LMOM")</code>. FitVerse then compares every distribution and method pair on the same footing, using the cross-validated log score, and picks the overall best fit.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Which criterion is used?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>AIC and BIC need a likelihood, so they are used only for converged MLE fits. For MOM, L-moments or mixed methods, the ranking uses the held-out negative log score from repeated K-fold cross-validation. Differences of a few thousandths of a nat are not meaningful, and closely related families (for example GB2, Burr XII, Dagum and Lomax) can be almost indistinguishable. Treat the top few as a tied set.</p>
+</div>
+</div>
+<p>Families with a free location parameter (for example the Generalised Pareto, 3-parameter Weibull, 3-parameter Gamma and 3-parameter Log-Normal) can place the location at the data minimum, which inflates the likelihood. AIC can therefore favour them too often. Look at the diagnostic plots as well as the ranking.</p>
 <hr>
 </section>
 <section id="core-workflow" class="level2">
@@ -278,7 +678,7 @@ font-style: inherit;">as.numeric</span>(precip)</span>
 <span id="cb3-5"></span>
 <span id="cb3-6"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Fit every family by MLE and rank the fits by AIC</span></span>
+font-style: inherit;"># Fit every family by MLE and rank the fits by AIC (rerun to see the current columns)</span></span>
 <span id="cb3-7">fit <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
@@ -340,7 +740,7 @@ font-style: inherit;">#     5 Exponentiated Weibull    MLE 566.7180    1.9672 0.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>fitverse()</code> fits every family that supports the chosen method, estimates the parameters, ranks the fits by AIC, runs four goodness-of-fit tests, and draws a two-panel diagnostic plot.</p>
+<p><code>fitverse()</code> fits every family that supports the chosen method, estimates the parameters, ranks the fits by AIC (for MLE), runs four goodness-of-fit diagnostics, and draws a two-panel diagnostic plot.</p>
 </div>
 </div>
 </section>
@@ -369,36 +769,57 @@ font-style: inherit;">criterion   =</span> <span class="st" style="color: #20794
 background-color: null;
 font-style: inherit;">"AIC"</span>,    <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># ranking criterion: "AIC" or "BIC"</span></span>
+font-style: inherit;"># "AIC" or "BIC" (MLE only), or "CV_LOG_SCORE"</span></span>
 <span id="cb4-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cv_folds    =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>,        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># folds for the cross-validated log score</span></span>
+<span id="cb4-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cv_repeats  =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>,        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># repeats of the K-fold partition</span></span>
+<span id="cb4-7">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cv_seed     =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>,        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># seed for the partitions</span></span>
+<span id="cb4-8">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">xlab        =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"x"</span>,      <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># axis label for plots and reports</span></span>
-<span id="cb4-6">  <span class="at" style="color: #657422;
+<span id="cb4-9">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot        =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">TRUE</span>,     <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># draw the diagnostic plot?</span></span>
-<span id="cb4-7">  <span class="at" style="color: #657422;
+<span id="cb4-10">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">interactive =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">FALSE</span>,    <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># interactive plotly version? (needs plotly)</span></span>
-<span id="cb4-8">  <span class="at" style="color: #657422;
+<span id="cb4-11">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">top_n       =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>,        <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># number of density curves to overlay</span></span>
-<span id="cb4-9">  <span class="at" style="color: #657422;
+<span id="cb4-12">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">verbose     =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
@@ -508,9 +929,9 @@ font-style: inherit;">lmrd</span>(x)</span></code></pre></div></div>
 </div>
 <hr>
 </section>
-<section id="goodness-of-fit-tests" class="level2">
-<h2 class="anchored" data-anchor-id="goodness-of-fit-tests">Goodness-of-Fit Tests</h2>
-<p>FitVerse runs <strong>four goodness-of-fit tests</strong> on every fitted distribution:</p>
+<section id="goodness-of-fit-diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="goodness-of-fit-diagnostics">Goodness-of-Fit Diagnostics</h2>
+<p>FitVerse runs <strong>four goodness-of-fit tests</strong> on every fitted distribution. Their p-values are diagnostics. They do not decide the ranking.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -606,29 +1027,33 @@ font-style: inherit;"># simulate 100 values from the fitted distribution</span><
 </section>
 <section id="bootstrap-cis-and-return-levels" class="level2">
 <h2 class="anchored" data-anchor-id="bootstrap-cis-and-return-levels">Bootstrap CIs and Return Levels</h2>
-<p>Here we use the annual maximum flows of the Rewa River at Navolau, Fiji (75 years), which ship with the package.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">q <span class="ot" style="color: #003B4F;
+<p>Here we simulate 75 annual maximum flows from a GEV distribution, so the example runs anywhere. With real data, replace <code>q</code> with your own vector of annual maxima.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">read.csv</span>(<span class="fu" style="color: #4758AB;
+font-style: inherit;">2026</span>)</span>
+<span id="cb10-2">q <span class="ot" style="color: #003B4F;
 background-color: null;
-font-style: inherit;">system.file</span>(<span class="st" style="color: #20794D;
+font-style: inherit;">&lt;-</span> evd<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">"extdata"</span>, <span class="st" style="color: #20794D;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">"annual_max_flows.csv"</span>, <span class="at" style="color: #657422;
+font-style: inherit;">rgev</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">package =</span> <span class="st" style="color: #20794D;
+font-style: inherit;">75</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">"FitVerse"</span>),</span>
-<span id="cb10-2">              <span class="at" style="color: #657422;
+font-style: inherit;">loc =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">comment.char =</span> <span class="st" style="color: #20794D;
+font-style: inherit;">400</span>, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">"#"</span>)<span class="sc" style="color: #5E5E5E;
+font-style: inherit;">scale =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">$</span>peak_flow_m3s</span>
+font-style: inherit;">100</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shape =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>)</span>
 <span id="cb10-3"></span>
 <span id="cb10-4">ff <span class="ot" style="color: #003B4F;
 background-color: null;
@@ -658,14 +1083,7 @@ background-color: null;
 font-style: inherit;">"Annual maximum flow (m3/s)"</span>)</span>
 <span id="cb10-6"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">coef</span>(ff)</span>
-<span id="cb10-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#      loc    scale</span></span>
-<span id="cb10-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 432.0250 104.7218</span></span></code></pre></div></div>
-<p>The Gumbel distribution fits best here.</p>
+font-style: inherit;">coef</span>(ff)</span></code></pre></div></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" aria-controls="tabset-2-1" aria-selected="true" href="">Return Levels</a></li><li class="nav-item"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" aria-controls="tabset-2-2" aria-selected="false" href="">Bootstrap CIs</a></li></ul>
 <div class="tab-content">
@@ -683,19 +1101,7 @@ font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">100</span>))</span>
-<span id="cb11-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#   return_period exceedance_prob return_level</span></span>
-<span id="cb11-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 1            10            0.10     667.6874</span></span>
-<span id="cb11-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 2            50            0.02     840.6429</span></span>
-<span id="cb11-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 3           100            0.01     913.7607</span></span></code></pre></div></div>
+font-style: inherit;">100</span>))</span></code></pre></div></div>
 </div>
 <div id="tabset-2-2" class="tab-pane" aria-labelledby="tabset-2-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1">boot <span class="ot" style="color: #003B4F;
@@ -721,37 +1127,7 @@ background-color: null;
 font-style: inherit;">seed =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2026</span>)</span>
-<span id="cb12-2">boot</span>
-<span id="cb12-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Parameters:</span></span>
-<span id="cb12-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#  param estimate   lower  upper</span></span>
-<span id="cb12-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#    loc   432.02 406.934 461.64</span></span>
-<span id="cb12-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#  scale   104.72  84.378 123.48</span></span>
-<span id="cb12-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#</span></span>
-<span id="cb12-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Return levels:</span></span>
-<span id="cb12-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#    T return_level  lower   upper</span></span>
-<span id="cb12-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#   10       667.69 614.20  723.68</span></span>
-<span id="cb12-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#   50       840.64 754.72  927.34</span></span>
-<span id="cb12-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#  100       913.76 814.35 1013.84</span></span></code></pre></div></div>
+<span id="cb12-2">boot</span></code></pre></div></div>
 </div>
 </div>
 </div>
@@ -761,7 +1137,10 @@ font-style: inherit;">#  100       913.76 814.35 1013.84</span></span></code></p
 <section id="grouped-data" class="level2">
 <h2 class="anchored" data-anchor-id="grouped-data">Grouped Data</h2>
 <p>When you only have a frequency table, use <code>fitverse_grouped()</code> with the class midpoints and counts, or with the class limits.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1">g <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Danish fire losses as a grouped frequency table, shipped with the package</span></span>
+<span id="cb13-2">g <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -771,50 +1150,52 @@ font-style: inherit;">system.file</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"extdata"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"rainfall_grouped.csv"</span>, <span class="at" style="color: #657422;
+font-style: inherit;">"danish_fire_grouped.csv"</span>, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">package =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"FitVerse"</span>),</span>
-<span id="cb13-2">              <span class="at" style="color: #657422;
+<span id="cb13-3">              <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">comment.char =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#"</span>)</span>
-<span id="cb13-3">gf <span class="ot" style="color: #003B4F;
+<span id="cb13-4">gf <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">fitverse_grouped</span>(<span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">midpoints =</span> g<span class="sc" style="color: #5E5E5E;
+font-style: inherit;">lower =</span> g<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">$</span>midpoint, <span class="at" style="color: #657422;
+font-style: inherit;">$</span>lower, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">upper =</span> g<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>upper, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">counts =</span> g<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>count,</span>
-<span id="cb13-4">                       <span class="at" style="color: #657422;
+<span id="cb13-5">                       <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">dists =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"gev"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"gumbel"</span>, <span class="st" style="color: #20794D;
+font-style: inherit;">"lognormal"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"gamma"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"lognormal"</span>, <span class="st" style="color: #20794D;
+font-style: inherit;">"weibull"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"weibull"</span>),</span>
-<span id="cb13-5">                       <span class="at" style="color: #657422;
+font-style: inherit;">"pareto"</span>),</span>
+<span id="cb13-6">                       <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"Annual maximum rainfall (mm)"</span>)</span>
-<span id="cb13-6">gf</span></code></pre></div></div>
+font-style: inherit;">"Fire loss (million DKK)"</span>)</span>
+<span id="cb13-7">gf</span></code></pre></div></div>
 <hr>
 </section>
 <section id="batch-fitting" class="level2">
@@ -897,7 +1278,7 @@ font-style: inherit;">FitVerseApp</span>()</span></code></pre></div></div>
   <div class="use-card"><h4 class="anchored">📋 Actuarial Science</h4><p>Fit Pareto, Burr, GB2 and Log-Normal to insurance claims, with full heavy-tail coverage.</p></div>
   <div class="use-card"><h4 class="anchored">📊 Survey Sampling</h4><p>Identify the distribution of a continuous survey variable before model-based estimation or simulation.</p></div>
   <div class="use-card"><h4 class="anchored">🎓 Teaching</h4><p>The Shiny app and clean output let students explore distribution fitting visually without writing code.</p></div>
-  <div class="use-card"><h4 class="anchored">🔬 Research</h4><p>52 distributions, 3 methods, 4 GoF tests, bootstrap CIs and reports, all in one package.</p></div>
+  <div class="use-card"><h4 class="anchored">🔬 Research</h4><p>52 distributions, 3 methods, cross-validated ranking, 4 GoF diagnostics, bootstrap CIs and reports, all in one package.</p></div>
 </div>
 <hr>
 </section>
@@ -995,7 +1376,7 @@ font-style: inherit;">citation</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"FitVerse"</span>)</span></code></pre></div></div>
 <blockquote class="blockquote">
-<p>Reddy, K. G., &amp; Khan, M. G. M. (2026). <em>FitVerse: Parametric Distribution Fitting and Analysis</em>. R package version 1.0-3. <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a></p>
+<p>Reddy, K. G., &amp; Khan, M. G. M. (2026). <em>FitVerse: Parametric Distribution Fitting and Analysis</em>. R package version 1.1-0. <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a></p>
 </blockquote>
 <hr>
 <div class="callout callout-style-simple callout-note">
@@ -1004,7 +1385,7 @@ font-style: inherit;">"FitVerse"</span>)</span></code></pre></div></div>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>FitVerse is on CRAN: <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a> Source code and issues: <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a> We would love to hear how you are using it. Leave a comment or get in touch directly.</p>
+<p>CRAN: <a href="https://CRAN.R-project.org/package=FitVerse" class="uri">https://CRAN.R-project.org/package=FitVerse</a> Source code and issues: <a href="https://github.com/karunaredz/FitVerse" class="uri">https://github.com/karunaredz/FitVerse</a> We would love to hear how you are using it. Leave a comment or get in touch directly.</p>
 </div>
 </div>
 </div>
@@ -1018,7 +1399,7 @@ font-style: inherit;">"FitVerse"</span>)</span></code></pre></div></div>
   <category>distributions</category>
   <category>CRAN</category>
   <guid>https://karunaredz.github.io/blog/posts/fitverse-1.0-3/</guid>
-  <pubDate>Fri, 13 Nov 2026 11:00:00 GMT</pubDate>
+  <pubDate>Wed, 16 Dec 2026 11:00:00 GMT</pubDate>
   <media:content url="https://karunaredz.github.io/blog/posts/fitverse-1.0-3/fitverse-logo.png" medium="image" type="image/png" height="157" width="144"/>
 </item>
 <item>
@@ -1823,7 +2204,7 @@ A methods paper, benchmarking all four solvers against the exact optimum and the
       <img src="https://img.shields.io/badge/license-GPL%20%28%3E%3D%203%29-blue.svg" alt="GPL version 3 or later">
       <img src="https://img.shields.io/badge/R-%3E%3D4.1-276DC3.svg" alt="R 4.1 or later">
     </div>
-    <div class="install-box">remotes::install_github("karunaredz/clusta")</div>
+    <div class="install-box">install.packages("clusta")</div>
   </div>
 </div>
 <p>Clustering often begins with a simple question: which observations belong together? The answer becomes less simple when groups form rings, crescents, spirals, or ordered segments. A single method is rarely suitable for all of these settings.</p>
@@ -1836,27 +2217,33 @@ A methods paper, benchmarking all four solvers against the exact optimum and the
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Publication status
+<span class="screen-reader-only">Note</span>Update, December 2026
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The package is available on GitHub while its CRAN submission is being completed. Install it from GitHub for now, as shown below. The CRAN installation command and permanent CRAN link will be added here after acceptance.</p>
+<p>clusta is now on CRAN, and version 1.1-0 adds a faster engine, a sparse S-MPDP engine for large data, and observation weights. See <a href="../clusta-1.1-0/">what is new in clusta 1.1-0</a>. The examples below work unchanged in the new version.</p>
 </div>
 </div>
 <section id="install-and-load-the-package" class="level2">
 <h2 class="anchored" data-anchor-id="install-and-load-the-package">Install and load the package</h2>
-<p>Install the development version from GitHub:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+<p>Install clusta from CRAN, or the development version from GitHub:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"clusta"</span>)</span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># install.packages("remotes")</span></span>
-<span id="cb1-2">remotes<span class="sc" style="color: #5E5E5E;
+<span id="cb1-4">remotes<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">install_github</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"karunaredz/clusta"</span>)</span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(clusta)</span></code></pre></div></div>
 <p>The core package uses <code>fitdistrplus</code>. Other packages are suggested rather than required. They add the Shiny app, <code>ggplot2</code> figures, some validation measures, additional benchmark methods, and the optional FitVerse distribution engine.</p>
