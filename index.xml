@@ -397,7 +397,7 @@ font-style: inherit;">#&gt; [1] "fitverse"</span></span></code></pre></div></div
 <item>
   <title>FitVerse 1.1-0</title>
   <dc:creator>Karuna G. Reddy and M. G. M. Khan</dc:creator>
-  <link>https://karunaredz.github.io/blog/posts/fitverse-1.0-3/</link>
+  <link>https://karunaredz.github.io/blog/posts/fitverse-1.1-0/</link>
   <description><![CDATA[ 
 
 
@@ -447,7 +447,7 @@ font-style: inherit;">#&gt; [1] "fitverse"</span></span></code></pre></div></div
 </style>
 
 <div class="pkg-hero">
-  <img src="https://karunaredz.github.io/blog/posts/fitverse-1.0-3/fitverse-logo.png" alt="FitVerse logo">
+  <img src="https://karunaredz.github.io/blog/posts/fitverse-1.1-0/fitverse-logo.png" alt="FitVerse logo">
   <div>
     <h1>FitVerse</h1>
     <div class="subtitle">Parametric Distribution Fitting in R</div>
@@ -1398,9 +1398,9 @@ font-style: inherit;">"FitVerse"</span>)</span></code></pre></div></div>
   <category>FitVerse</category>
   <category>distributions</category>
   <category>CRAN</category>
-  <guid>https://karunaredz.github.io/blog/posts/fitverse-1.0-3/</guid>
+  <guid>https://karunaredz.github.io/blog/posts/fitverse-1.1-0/</guid>
   <pubDate>Wed, 16 Dec 2026 11:00:00 GMT</pubDate>
-  <media:content url="https://karunaredz.github.io/blog/posts/fitverse-1.0-3/fitverse-logo.png" medium="image" type="image/png" height="157" width="144"/>
+  <media:content url="https://karunaredz.github.io/blog/posts/fitverse-1.1-0/fitverse-logo.png" medium="image" type="image/png" height="157" width="144"/>
 </item>
 <item>
   <title>stratifyR 2.1-0</title>

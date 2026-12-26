@@ -189,120 +189,120 @@
     "text": "Fixes\n\nThe Cauchy segment cost in mpdp() now uses the interval probability times the conditional standard deviation.\nResults and the Shiny app report both the requested and the occupied number of groups.\nCluster summaries handle empty groups, and a zero lower bound is no longer taken as proof of optimality.\n\nThe full list is in the package’s NEWS file.\n\n\n\n\n\n\n\nCRAN: https://CRAN.R-project.org/package=clusta Source code and issues: https://github.com/karunaredz/clusta We would love to hear how you use clusta. Leave a comment or get in touch."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html",
-    "href": "posts/fitverse-1.0-3/index.html",
+    "objectID": "posts/fitverse-1.1-0/index.html",
+    "href": "posts/fitverse-1.1-0/index.html",
     "title": "FitVerse 1.1-0",
     "section": "",
     "text": "Parametric Distribution Fitting in R\n    \n      \n      \n      \n      \n    \n    \n      install.packages(\"FitVerse\")  ·  library(FitVerse)\nFiguring out which distribution fits your data can take a while. Is it Gamma or Log-Normal? Maybe Weibull? Trying them one at a time is tedious, and eyeballing a histogram only gets you so far.\nFitVerse does the searching for you. Give it your data and it fits every distribution family that suits the chosen method, estimates the parameters by MLE, MOM or L-moments, ranks the fits, runs four goodness-of-fit diagnostics, and returns a clean summary with plots. One line of code.\nVersion 1.1-0 is the latest release. The source code is on GitHub at https://github.com/karunaredz/FitVerse."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#installation",
-    "href": "posts/fitverse-1.0-3/index.html#installation",
+    "objectID": "posts/fitverse-1.1-0/index.html#installation",
+    "href": "posts/fitverse-1.1-0/index.html#installation",
     "title": "FitVerse 1.1-0",
     "section": "Installation",
     "text": "Installation\n# From CRAN\ninstall.packages(\"FitVerse\")\n\n# Development version from GitHub\n# install.packages(\"remotes\")\nremotes::install_github(\"karunaredz/FitVerse\")"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#what-is-new-in-version-1.1-0",
-    "href": "posts/fitverse-1.0-3/index.html#what-is-new-in-version-1.1-0",
+    "objectID": "posts/fitverse-1.1-0/index.html#what-is-new-in-version-1.1-0",
+    "href": "posts/fitverse-1.1-0/index.html#what-is-new-in-version-1.1-0",
     "title": "FitVerse 1.1-0",
     "section": "What Is New in Version 1.1-0",
     "text": "What Is New in Version 1.1-0\nThe main change is how the fits are ranked.\n\nRanking now matches the estimator. AIC and BIC are used only for MLE fits that converged, because they need a likelihood. When you fit by MOM or L-moments, or mix methods, the fits are compared by repeated K-fold cross-validation. The score is the held-out negative log score (lower is better). Set it with criterion = \"CV_LOG_SCORE\", and control it with cv_folds (default 5), cv_repeats (default 2) and cv_seed.\nGoodness-of-fit p-values are diagnostics only. KS, AD, CvM and chi-squared are still reported, but they no longer decide the ranking.\nIneligible fits are flagged. A candidate that fails to refit in any fold, or gives a non-finite held-out log density, is marked as not eligible. The ranking table has new columns: Eligible, CV_LOG_SCORE, CV_SD, CV_Failures and FitKey.\nL-moment fits were corrected. The two-parameter Log-Normal, Exponential and Weibull now keep the location fixed at zero, and the Weibull shape comes from the L-skewness. A parameter-recovery test checks this.\nPareto names. pareto is an alias for the Lomax (Pareto Type II), lomax is available as well, and pareto1 is the Pareto Type I with the endpoint estimated by the sample minimum.\nShiny app. The app now reports version 1.1-0, finds all the package helpers when installed, and falls back to a static image if an interactive plot cannot be built. The Application tabs in the vignette were rewritten to match the app.\nSafer fitting. Each fit has a time limit (60 seconds by default). Change it with options(FitVerse.fit_timeout = ...); Inf turns it off.\nEarlier additions kept. summary() returns a fitverse_summary object and ranking() returns the full table."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#distributions",
-    "href": "posts/fitverse-1.0-3/index.html#distributions",
+    "objectID": "posts/fitverse-1.1-0/index.html#distributions",
+    "href": "posts/fitverse-1.1-0/index.html#distributions",
     "title": "FitVerse 1.1-0",
     "section": "Distributions",
     "text": "Distributions\nFitVerse covers 52 distribution families (53 function keys, including the pareto alias) in six groups. You can see the full list, and which methods each family supports, with fitverse_distributions().\n\nSymmetricAsymmetricRight-SkewedHeavy-TailedExtreme ValueBounded\n\n\nNormal\nLogistic\nLaplace\nStudent-t (Location-Scale)\nGeneralised Normal\nNormal Inverse Gaussian\nGeneralised Hyperbolic\nTruncated Normal\n\n\nSkew-Normal\nJohnson SU\nAsymmetric Laplace\n\n\nLog-Normal\nGamma\nExponential\nWeibull (2P)\nWeibull (3P)\nLog-Logistic\nInverse Gamma\nInverse Weibull\nParalogistic\nPearson Type III\nLog-Pearson Type III\nInverse Gaussian\nGeneralised Gamma\nGompertz\nBirnbaum-Saunders\nRayleigh\nHalf-Normal\nExponentiated Weibull\nGamma (3P)\nLog-Normal (3P)\nLindley\nExponentiated Exponential\nNakagami\n\n\nCauchy\nPareto\nBurr XII\nLomax (Pareto Type II)\nGB2 (Generalised Beta of the Second Kind)\nDagum\n\n\nGumbel\nGEV\nGeneralised Pareto\nGeneralised Logistic\nKappa-4\nWakeby\n\n\nBeta\nUniform\nTriangular\nRight Triangular\nPERT\nKumaraswamy\n\n\n\nd &lt;- fitverse_distributions()\nhead(d)\n#          Key        Name     Family Package MLE MOM LMOM\n# 1     normal      Normal  Symmetric   stats Yes Yes  Yes\n# 2   logistic    Logistic  Symmetric   stats Yes Yes  Yes\n# 3 skewnormal Skew-Normal Asymmetric      sn Yes   -    -"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#estimation-methods",
-    "href": "posts/fitverse-1.0-3/index.html#estimation-methods",
+    "objectID": "posts/fitverse-1.1-0/index.html#estimation-methods",
+    "href": "posts/fitverse-1.1-0/index.html#estimation-methods",
     "title": "FitVerse 1.1-0",
     "section": "Estimation Methods",
     "text": "Estimation Methods\nMLE: Maximum Likelihood\nMOM: Method of Moments\nLMOM: L-Moments\n\n\n\n\n\n\n\n\n\nMethod\nFamilies\nBest For\nNotes\n\n\n\n\nMLE\n51\nMost situations\nFinds the parameters that make the observed data most probable\n\n\nMOM\n31\nQuick estimates\nMatches theoretical moments to sample moments\n\n\nLMOM\n15\nHydrology and extreme values\nRobust to outliers; well suited to flood peaks and rainfall maxima\n\n\n\nWakeby is fitted by L-moments only. To run all three methods at once, use method = c(\"MLE\", \"MOM\", \"LMOM\"). FitVerse then compares every distribution and method pair on the same footing, using the cross-validated log score, and picks the overall best fit.\n\n\n\n\n\n\nNoteWhich criterion is used?\n\n\n\nAIC and BIC need a likelihood, so they are used only for converged MLE fits. For MOM, L-moments or mixed methods, the ranking uses the held-out negative log score from repeated K-fold cross-validation. Differences of a few thousandths of a nat are not meaningful, and closely related families (for example GB2, Burr XII, Dagum and Lomax) can be almost indistinguishable. Treat the top few as a tied set.\n\n\nFamilies with a free location parameter (for example the Generalised Pareto, 3-parameter Weibull, 3-parameter Gamma and 3-parameter Log-Normal) can place the location at the data minimum, which inflates the likelihood. AIC can therefore favour them too often. Look at the diagnostic plots as well as the ranking."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#core-workflow",
-    "href": "posts/fitverse-1.0-3/index.html#core-workflow",
+    "objectID": "posts/fitverse-1.1-0/index.html#core-workflow",
+    "href": "posts/fitverse-1.1-0/index.html#core-workflow",
     "title": "FitVerse 1.1-0",
     "section": "Core Workflow",
     "text": "Core Workflow\n\nQuick Start\nlibrary(FitVerse)\n\n# Built-in precip data: average annual precipitation in 70 US cities\nx &lt;- as.numeric(precip)\n\n# Fit every family by MLE and rank the fits by AIC (rerun to see the current columns)\nfit &lt;- fitverse(x, xlab = \"Annual precipitation (inches)\")\n\nhead(ranking(fit)[, c(\"Rank\", \"Distribution\", \"Method\", \"AIC\", \"Delta_AIC\", \"KS_p\", \"AD_p\")], 5)\n#  Rank          Distribution Method      AIC Delta_AIC   KS_p   AD_p\n#     1                 Dagum    MLE 564.7508    0.0000 0.4423 0.5683\n#     2                  PERT    MLE 565.7535    1.0027 0.1349 0.2269\n#     3      Truncated Normal    MLE 566.2037    1.4529 0.2060 0.1311\n#     4     Generalised Gamma    MLE 566.5333    1.7825 0.3460 0.4548\n#     5 Exponentiated Weibull    MLE 566.7180    1.9672 0.3368 0.4421\n\n\n\n\n\n\nNoteWhat happens in one call\n\n\n\nfitverse() fits every family that supports the chosen method, estimates the parameters, ranks the fits by AIC (for MLE), runs four goodness-of-fit diagnostics, and draws a two-panel diagnostic plot.\n\n\n\n\nKey Arguments\nfitverse(x,\n  dists       = \"all\",    # a subset, e.g. c(\"gamma\", \"lognormal\", \"gev\"), or \"all\"\n  method      = \"MLE\",    # \"MLE\", \"MOM\", \"LMOM\", or several, e.g. c(\"MLE\", \"LMOM\")\n  criterion   = \"AIC\",    # \"AIC\" or \"BIC\" (MLE only), or \"CV_LOG_SCORE\"\n  cv_folds    = 5,        # folds for the cross-validated log score\n  cv_repeats  = 2,        # repeats of the K-fold partition\n  cv_seed     = 1,        # seed for the partitions\n  xlab        = \"x\",      # axis label for plots and reports\n  plot        = TRUE,     # draw the diagnostic plot?\n  interactive = FALSE,    # interactive plotly version? (needs plotly)\n  top_n       = 3,        # number of density curves to overlay\n  verbose     = TRUE)     # print the results to the console?\n\n\nWorking With the Result\nranking(fit)          # ranked table of all fitted models\ncoef(fit)             # best-fit parameter estimates\nfit$best_fit          # best fit: parameters, log-likelihood, AIC, BIC, GoF tests\nfit$all_fits          # every fitted model\nfit$data_summary      # n, mean, sd, skewness, kurtosis, range\n\n\nS3 Methods\n\nprint(fit): best-fit distribution, parameters and GoF tests\nsummary(fit): data summary, best fit and the top ten models\nplot(fit): two-panel diagnostic plot\nranking(fit): full ranking table\ncoef(fit): best-fit parameter vector\nlogLik(fit)   AIC(fit)   BIC(fit)\nas.list(fit)   to_json(fit): for use in other tools and web apps\nsave_plot(fit, \"fig.pdf\", dpi = 600): save the plot to a file"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#diagnostic-plot",
-    "href": "posts/fitverse-1.0-3/index.html#diagnostic-plot",
+    "objectID": "posts/fitverse-1.1-0/index.html#diagnostic-plot",
+    "href": "posts/fitverse-1.1-0/index.html#diagnostic-plot",
     "title": "FitVerse 1.1-0",
     "section": "Diagnostic Plot",
     "text": "Diagnostic Plot\nEvery call draws a two-panel diagnostic plot by default.\nLeft panel (density): a histogram with the top top_n fitted density curves overlaid. The best-fit distribution is highlighted and its PDF formula is shown on the figure.\nRight panel (Q-Q plot): theoretical quantiles of the best-fit distribution against the sample quantiles. Points close to the diagonal mean a good fit.\n# Interactive version (needs plotly)\nfit &lt;- fitverse(x, interactive = TRUE)\n\n# Save without displaying\nsave_plot(fit, file = \"precipitation_fit.png\", dpi = 600)\nsave_plot(fit, file = \"precipitation_fit.pdf\")   # PNG, PDF or SVG by extension\n\n\n\n\n\n\nTipL-Moment Ratio Diagram\n\n\n\nFor hydrological and extreme-value work, use the L-moment ratio diagram as an exploratory tool before fitting. It plots the sample L-skewness and L-kurtosis against the theoretical curves of several families.\nlmrd(x)"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#goodness-of-fit-diagnostics",
-    "href": "posts/fitverse-1.0-3/index.html#goodness-of-fit-diagnostics",
+    "objectID": "posts/fitverse-1.1-0/index.html#goodness-of-fit-diagnostics",
+    "href": "posts/fitverse-1.1-0/index.html#goodness-of-fit-diagnostics",
     "title": "FitVerse 1.1-0",
     "section": "Goodness-of-Fit Diagnostics",
     "text": "Goodness-of-Fit Diagnostics\nFitVerse runs four goodness-of-fit tests on every fitted distribution. Their p-values are diagnostics. They do not decide the ranking.\n\n\n\nTest\nAbbrev.\nSensitive To\n\n\n\n\nKolmogorov-Smirnov\nKS\nOverall CDF deviation\n\n\nAnderson-Darling\nAD\nTail behaviour (strong)\n\n\nCramer-von Mises\nCvM\nOverall CDF deviation\n\n\nChi-Squared\nχ²\nBinned frequency discrepancy\n\n\n\nfit$best_fit$gof                                          # GoF tests for the best fit\ntbl &lt;- compare_dists(x, method = \"MLE\", verbose = FALSE)  # ranking table only, no plot\nhead(tbl, 10)"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#probability-tools",
-    "href": "posts/fitverse-1.0-3/index.html#probability-tools",
+    "objectID": "posts/fitverse-1.1-0/index.html#probability-tools",
+    "href": "posts/fitverse-1.1-0/index.html#probability-tools",
     "title": "FitVerse 1.1-0",
     "section": "Probability Tools",
     "text": "Probability Tools\ndfitverse(30,   fit)   # density (PDF) at x = 30\npfitverse(40,   fit)   # P(X &lt;= 40), the CDF\nqfitverse(0.95, fit)   # 95th percentile\nrfitverse(100,  fit)   # simulate 100 values from the fitted distribution\nThese work the same way for all 52 families, so you do not need to know the underlying d/p/q/r function names."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#bootstrap-cis-and-return-levels",
-    "href": "posts/fitverse-1.0-3/index.html#bootstrap-cis-and-return-levels",
+    "objectID": "posts/fitverse-1.1-0/index.html#bootstrap-cis-and-return-levels",
+    "href": "posts/fitverse-1.1-0/index.html#bootstrap-cis-and-return-levels",
     "title": "FitVerse 1.1-0",
     "section": "Bootstrap CIs and Return Levels",
     "text": "Bootstrap CIs and Return Levels\nHere we simulate 75 annual maximum flows from a GEV distribution, so the example runs anywhere. With real data, replace q with your own vector of annual maxima.\nset.seed(2026)\nq &lt;- evd::rgev(75, loc = 400, scale = 100, shape = 0.1)\n\nff &lt;- fitverse(q, dists = c(\"gev\", \"gumbel\", \"pearson3\", \"glo\"),\n               method = \"LMOM\", xlab = \"Annual maximum flow (m3/s)\")\ncoef(ff)\n\nReturn LevelsBootstrap CIs\n\n\nA T-year return level is the value exceeded once every T years on average.\nreturn_level(ff, return_periods = c(10, 50, 100))\n\n\nboot &lt;- bootstrap_ci(ff, B = 500, return_periods = c(10, 50, 100), seed = 2026)\nboot\n\n\n\nTo choose a threshold for a peaks-over-threshold analysis, ev_threshold(q) draws the mean residual life plot and the stability plots of the generalised Pareto parameters."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#grouped-data",
-    "href": "posts/fitverse-1.0-3/index.html#grouped-data",
+    "objectID": "posts/fitverse-1.1-0/index.html#grouped-data",
+    "href": "posts/fitverse-1.1-0/index.html#grouped-data",
     "title": "FitVerse 1.1-0",
     "section": "Grouped Data",
     "text": "Grouped Data\nWhen you only have a frequency table, use fitverse_grouped() with the class midpoints and counts, or with the class limits.\n# Danish fire losses as a grouped frequency table, shipped with the package\ng &lt;- read.csv(system.file(\"extdata\", \"danish_fire_grouped.csv\", package = \"FitVerse\"),\n              comment.char = \"#\")\ngf &lt;- fitverse_grouped(lower = g$lower, upper = g$upper, counts = g$count,\n                       dists = c(\"lognormal\", \"gamma\", \"weibull\", \"pareto\"),\n                       xlab = \"Fire loss (million DKK)\")\ngf"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#batch-fitting",
-    "href": "posts/fitverse-1.0-3/index.html#batch-fitting",
+    "objectID": "posts/fitverse-1.1-0/index.html#batch-fitting",
+    "href": "posts/fitverse-1.1-0/index.html#batch-fitting",
     "title": "FitVerse 1.1-0",
     "section": "Batch Fitting",
     "text": "Batch Fitting\nresults &lt;- fitverse_batch(my_data, method = \"MLE\")\nresults$summary   # best distribution and its parameters for each column\nThis fits every numeric column of a data frame in one go and skips the others. It is useful when you want a quick distributional overview of many variables."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#report-generation",
-    "href": "posts/fitverse-1.0-3/index.html#report-generation",
+    "objectID": "posts/fitverse-1.1-0/index.html#report-generation",
+    "href": "posts/fitverse-1.1-0/index.html#report-generation",
     "title": "FitVerse 1.1-0",
     "section": "Report Generation",
     "text": "Report Generation\ngenerate_report(fit,\n  title       = \"Precipitation Data: Distribution Fitting\",\n  author      = \"Karuna Reddy\",\n  output_file = \"report.html\")   # or \"report.pdf\"\n\n# Include the bootstrap results\nboot &lt;- bootstrap_ci(fit, B = 500)\ngenerate_report(fit, boot = boot, output_file = \"report.html\")"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#shiny-app",
-    "href": "posts/fitverse-1.0-3/index.html#shiny-app",
+    "objectID": "posts/fitverse-1.1-0/index.html#shiny-app",
+    "href": "posts/fitverse-1.1-0/index.html#shiny-app",
     "title": "FitVerse 1.1-0",
     "section": "Shiny App",
     "text": "Shiny App\nFitVerseApp()\nUpload a CSV file, choose the distributions, switch between MLE, MOM and L-moments, explore the plots, and download a report, all without writing any code. The example data in the package are ready to upload: system.file(\"extdata\", package = \"FitVerse\")."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#who-is-fitverse-for",
-    "href": "posts/fitverse-1.0-3/index.html#who-is-fitverse-for",
+    "objectID": "posts/fitverse-1.1-0/index.html#who-is-fitverse-for",
+    "href": "posts/fitverse-1.1-0/index.html#who-is-fitverse-for",
     "title": "FitVerse 1.1-0",
     "section": "Who Is FitVerse For?",
     "text": "Who Is FitVerse For?\n\n  🌊 HydrologyFit GEV, Gumbel, GPD and Pearson III to flood peaks and rainfall maxima. L-moments and return levels are built in.\n  📋 Actuarial ScienceFit Pareto, Burr, GB2 and Log-Normal to insurance claims, with full heavy-tail coverage.\n  📊 Survey SamplingIdentify the distribution of a continuous survey variable before model-based estimation or simulation.\n  🎓 TeachingThe Shiny app and clean output let students explore distribution fitting visually without writing code.\n  🔬 Research52 distributions, 3 methods, cross-validated ranking, 4 GoF diagnostics, bootstrap CIs and reports, all in one package."
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#quick-reference",
-    "href": "posts/fitverse-1.0-3/index.html#quick-reference",
+    "objectID": "posts/fitverse-1.1-0/index.html#quick-reference",
+    "href": "posts/fitverse-1.1-0/index.html#quick-reference",
     "title": "FitVerse 1.1-0",
     "section": "Quick Reference",
     "text": "Quick Reference\n\n\n\n\n\n\n\nFunction\nPurpose\n\n\n\n\nfitverse(x)\nFit and rank the distributions\n\n\nranking(fit)\nFull ranking table\n\n\ncompare_dists(x)\nRanking table only (no plot)\n\n\nfitverse_distributions()\nList the 52 families and their methods\n\n\nlmrd(x)\nL-moment ratio diagram\n\n\nbootstrap_ci(fit, B)\nBootstrap CIs for parameters and return levels\n\n\nreturn_level(fit, return_periods)\nReturn level estimates\n\n\nev_threshold(x)\nThreshold choice for peaks over threshold\n\n\nfitverse_grouped(...)\nFit grouped (frequency table) data\n\n\ndfitverse(x, fit)\nDensity (PDF)\n\n\npfitverse(q, fit)\nCDF\n\n\nqfitverse(p, fit)\nQuantile function\n\n\nrfitverse(n, fit)\nSimulate from the fitted distribution\n\n\nfitverse_batch(df)\nFit all numeric columns\n\n\ngenerate_report(fit)\nHTML or PDF analysis report\n\n\nFitVerseApp()\nLaunch the interactive Shiny app\n\n\nsave_plot(fit, file)\nSave the diagnostic plot"
   },
   {
-    "objectID": "posts/fitverse-1.0-3/index.html#citation",
-    "href": "posts/fitverse-1.0-3/index.html#citation",
+    "objectID": "posts/fitverse-1.1-0/index.html#citation",
+    "href": "posts/fitverse-1.1-0/index.html#citation",
     "title": "FitVerse 1.1-0",
     "section": "Citation",
     "text": "Citation\ncitation(\"FitVerse\")\n\nReddy, K. G., & Khan, M. G. M. (2026). FitVerse: Parametric Distribution Fitting and Analysis. R package version 1.1-0. https://CRAN.R-project.org/package=FitVerse\n\n\n\n\n\n\n\n\nCRAN: https://CRAN.R-project.org/package=FitVerse Source code and issues: https://github.com/karunaredz/FitVerse We would love to hear how you are using it. Leave a comment or get in touch directly."
